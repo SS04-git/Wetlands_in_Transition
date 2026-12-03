@@ -63,7 +63,7 @@ export function createLegend(root, { manifest, planCategories, MAP_CLASSES, PLAN
   const TITLES = { model: 'Model · Legend' };
 
   const body = root.querySelector('.lg-body');
-  const small = matchMedia('(max-width: 820px)');
+  const small = matchMedia('(max-width: 820px), (max-height: 500px) and (orientation: landscape)');   // phones start with the legend closed
   root.open = !small.matches;
   let current = null;
   return {

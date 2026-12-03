@@ -606,6 +606,7 @@ function buildCallouts() {
     const el = document.createElement('div');
     el.className = dir === 'down' ? 'callout callout--down' : dir === 'side' ? 'callout callout--side' : dir === 'flipped' ? 'callout callout--flip callout--fixed' : dir === 'flipdown' ? 'callout callout--down callout--flip callout--fixed' : 'callout';
     el.style.setProperty('--lift', `${26 + (n % 2) * 30}px`);
+    el.dataset.from = from;   // lets the phone layout drop crowded groups
     el.innerHTML = `<i></i><span>${typeof text === 'function' ? '' : text}</span>`;
     root.append(el);
     return { from, to, at, el, shown: false, textFn: typeof text === 'function' ? text : null, span: el.querySelector('span') };
