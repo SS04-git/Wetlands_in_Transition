@@ -94,7 +94,10 @@ export function createState() {
 
 export function buildTimeline(S, { stackHeight, mangroveCentre, planBoxCentre = { x: -300, z: -50 }, onProgress }) {
   const track = document.querySelector('#scroll-track');
-  track.style.height = `${(TOTAL_SCREENS + 1) * 100}vh`;
+  // SCROLL_PACE: how much scrolling one story screen takes (1 = one viewport). Higher is slower,
+  // so a small trackpad or touch swipe does not race through the sections.
+  const SCROLL_PACE = 1.6;
+  track.style.height = `${(TOTAL_SCREENS * SCROLL_PACE + 1) * 100}vh`;
   // The timeline is driven by scroll through the pacing map, with a smoothing glide (the role
   // ScrollTrigger's scrub plays), so the scene follows the scroll softly without jumping.
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.inOut' }, onUpdate: () => onProgress?.(tl.time() / TOTAL) });
