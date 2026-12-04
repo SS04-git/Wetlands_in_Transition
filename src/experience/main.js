@@ -316,11 +316,7 @@ function bindModel() {
     // Q3: scenarios
     const A = ch.analysis.mangrove_canopy, o = A.observed, s17 = A.observed_since_2017, hc = A.hindcast;
     const m2 = (v) => `${Math.round(v).toLocaleString('en-GB')} m²`;
-    $('#ml-scen-lede').innerHTML = `Mangrove canopy is the only class that is clearly growing, by about ${m2(o.slope_m2_per_year)} a year.`;
-    $('#ml-scen-stats').innerHTML = `The growth is very unlikely to be chance. The most likely rate lies between ${Math.round(o.slope_low)} and ${m2(o.slope_high)} a year. The model's own tracing gives ${m2(A.model.slope_m2_per_year)} a year, so it sees the same growth.`;
-    renderScenarioTable($('#ml-scen-table'), { change: ch });
-    $('#ml-scen-check').innerHTML = `As a test, the trend was worked out from the dates up to 2022 only. It then predicted the 2024 and 2025 canopy to within ${m2(hc.mae_trend)} on average, far closer than guessing "same as last time" (${m2(hc.mae_last_value)} out).`;
-    $('#ml-scen-note').textContent = 'These are possible rates, not predictions. Water, bed ground and muddy shallows show no clear trend and depend on the tide on each date, so no scenarios are given for them.';
+    $('#ml-scen-lede').innerHTML = `Mangrove canopy is the only class that is clearly growing, by about ${m2(o.slope_m2_per_year)} a year. The model's own tracing sees the same growth.`;
   }
   setModelDate(byAcc[Math.floor((byAcc.length - 1) / 2)]);
 }
